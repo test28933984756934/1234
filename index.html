@@ -68,6 +68,25 @@
   .hero h1 em { color: #f0b48a; font-style: italic; }
   .hero p { max-width: 620px; margin: 0 auto 36px; font-size: 1.15rem; opacity: .92; }
 
+  /* Gallery */
+  .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .gallery-item {
+    position: relative; overflow: hidden; border-radius: 14px;
+    border: 1px solid var(--line); background: var(--paper);
+    box-shadow: 0 2px 6px rgba(184, 92, 26, .06);
+    transition: transform .3s, box-shadow .3s;
+  }
+  .gallery-item:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+  .gallery-item img {
+    display: block; width: 100%; height: 220px; object-fit: cover;
+    transition: transform .45s ease;
+  }
+  .gallery-item:hover img { transform: scale(1.06); }
+  .gallery-item figcaption {
+    padding: 12px 14px; font-size: .95rem; color: var(--muted);
+    font-style: italic; text-align: center;
+  }
+
   /* About */
   .about { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
   .about p { margin-bottom: 16px; color: var(--muted); }
@@ -157,6 +176,7 @@
   @media (max-width: 960px) {
     .grid-4 { grid-template-columns: repeat(2, 1fr); }
     .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 720px) {
     section { padding: 56px 0; }
@@ -169,7 +189,7 @@
     .menu.open { max-height: 320px; }
     .menu li { padding: 14px 4%; border-top: 1px solid rgba(255,255,255,.12); }
     .about, .contacts { grid-template-columns: 1fr; gap: 28px; }
-    .grid-4, .grid-3 { grid-template-columns: 1fr; }
+    .grid-4, .grid-3, .gallery-grid { grid-template-columns: 1fr; }
     .hero { padding: 80px 0 70px; }
   }
 </style>
@@ -182,6 +202,7 @@
     <button class="burger" id="burger" aria-label="Открыть меню">☰</button>
     <ul class="menu" id="menu">
       <li><a href="#about">О магазине</a></li>
+      <li><a href="#gallery">Галерея</a></li>
       <li><a href="#catalog">Каталог</a></li>
       <li><a href="#features">Преимущества</a></li>
       <li><a href="#reviews">Отзывы</a></li>
@@ -207,6 +228,31 @@
         <p>«Страница» открылась в 2019 году как небольшая лавка рядом с университетом. Мы хотели, чтобы книги можно было не только купить, но и спокойно полистать за чашкой чая.</p>
         <p>Сегодня в нашем ассортименте более 5000 наименований, а ещё у нас работает книжный клуб, где каждый месяц обсуждают новую книгу.</p>
         <a href="#contacts" class="btn btn-small">Как нас найти</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="container">
+      <h2 class="section-title">Атмосфера «Страницы»</h2>
+      <p class="section-sub">Немного тепла и книг из нашего зала</p>
+      <div class="gallery-grid">
+        <figure class="gallery-item">
+          <img src="Раскрытая книга - 640x427.jpg" alt="Раскрытая книга на столе" loading="lazy">
+          <figcaption>Раскрытая книга</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="Раскрытая книга - 640x433.jpg" alt="Раскрытая книга крупным планом" loading="lazy">
+          <figcaption>Страницы, которые увлекают</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="Раскрытая старая книга - 640x427.jpg" alt="Раскрытая старая книга" loading="lazy">
+          <figcaption>Редкие издания</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="Чашка кофе рядом с книгой - 640x427.jpg" alt="Чашка кофе рядом с книгой" loading="lazy">
+          <figcaption>Книга и кофе</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -297,7 +343,7 @@
 <footer>
   <div class="container">
     <div class="links">
-      <a href="#about">О магазине</a><a href="#catalog">Каталог</a><a href="#features">Преимущества</a>
+      <a href="#about">О магазине</a><a href="#gallery">Галерея</a><a href="#catalog">Каталог</a><a href="#features">Преимущества</a>
       <a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
     </div>
     <p>© 2026 Книжный магазин «Страница». Все права защищены.</p>
