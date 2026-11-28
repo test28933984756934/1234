@@ -10,6 +10,7 @@
     --paper: #fffdf7;
     --green: #b85c1a;
     --green-dark: #8f4212;
+    --header: #b33d0a;
     --terra: #c2602f;
     --terra-dark: #a34b21;
     --text: #2b2b27;
@@ -36,7 +37,7 @@
   /* Header */
   header {
     position: sticky; top: 0; z-index: 100;
-    background: var(--green); color: var(--cream);
+    background: var(--header); color: var(--cream);
     box-shadow: 0 2px 10px rgba(0,0,0,.2);
   }
   .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
@@ -162,7 +163,7 @@
     .burger { display: block; }
     .menu {
       position: absolute; top: 64px; left: 0; right: 0;
-      flex-direction: column; gap: 0; background: var(--green);
+      flex-direction: column; gap: 0; background: var(--header);
       max-height: 0; overflow: hidden; transition: max-height .35s;
     }
     .menu.open { max-height: 320px; }
